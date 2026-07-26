@@ -2,6 +2,7 @@ package com.github.hienlamdev.recruitpro.Controller;
 
 import com.github.hienlamdev.recruitpro.Model.DTO.CandidateCreateDTO;
 import com.github.hienlamdev.recruitpro.Model.Entity.Candidate;
+import com.github.hienlamdev.recruitpro.Response.ApiResponse;
 import com.github.hienlamdev.recruitpro.Service.CandidateService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -19,7 +20,7 @@ public class CandidateController {
         this.candidateService = candidateService;
     }
     @PostMapping
-    public ResponseEntity<Candidate> addCandidate(@Valid @RequestBody CandidateCreateDTO request) {
-        return new ResponseEntity<>(candidateService.CreateNewCandidate(request), HttpStatus.CREATED);
+    public ResponseEntity<ApiResponse<Candidate>> addCandidate(@Valid @RequestBody CandidateCreateDTO request) {
+        return ResponseEntity.ok(ApiResponse.success(candidateService.CreateNewCandidate(request),"Tạo ứng viên thành công"));
     }
 }
