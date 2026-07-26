@@ -22,4 +22,8 @@ public class Candidate {
     private int age;
     @Column(name = "year_of_experience")
     private int yearOfExperience;
+    @Column(name = "address")
+    private String address;
+    @Column(name = "bio")
+    private String bio;
 }
